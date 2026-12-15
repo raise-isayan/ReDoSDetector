@@ -11,6 +11,8 @@ plugins {
     id 'com.gradleup.shadow' version '9.6.1'
 }
 
+version = "${release_version_major}.${release_version_minor}"
+
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
@@ -47,7 +49,8 @@ processResources {
 }
 
 task release(type: Zip, dependsOn: ['build']) {
-    archiveBaseName ="${rootProject.name}_v${release_version_major}.${release_version_minor}"
+    archiveBaseName = rootProject.name
+    archiveFileName = providers.provider { "${archiveBaseName.get()}_v${archiveVersion.get()}.${archiveExtension.get()}" }
     destinationDirectory = file("${projectDir}")
     from rootProject.rootDir
     include '*'
